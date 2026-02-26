@@ -22,8 +22,8 @@ def decode_dct(stego_image, output_file):
 
                 dct_block = dct2(block)
                 
-                r, c = 1,1
-                Q = 300
+                r, c = 0,1
+                Q = 150
             
                 coeff = dct_block[r, c]
                 
