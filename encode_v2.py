@@ -52,8 +52,8 @@ def encode_dct(input_image, output_image, secret_file):
 
                 dct_block = dct2(block) #faccio dct 
 
-                r, c = 1, 1
-                Q = 300  # fattore di quantizzazione
+                r, c = 0, 1
+                Q = 150  # fattore di quantizzazione
                 bit = int(binary[bit_index])
 
                 coeff = dct_block[r, c]
@@ -89,7 +89,7 @@ def encode_dct(input_image, output_image, secret_file):
     
  
 # fare GUI 
-
+#tutto tradeoff tra qualita / capacita / resilienza/ percepibilita/ accuratezza  '
 # maye fix for values near to zero 
 
 
