@@ -1,9 +1,8 @@
-import numpy as np
-from PIL import Image
+
 from scipy.fftpack import dctn, idctn
 
 
-# ---------- Helper DCT functions ----------
+# dct 
 def dct2(block):
     return dctn(block, norm='ortho')
 
@@ -11,7 +10,7 @@ def idct2(block):
     return idctn(block, norm='ortho')
 
 
-# ---------- Message helpers ----------
+# message conersion
 def message_to_binary(message):
     
     return ''.join(format(ord(c), '08b') for c in message)

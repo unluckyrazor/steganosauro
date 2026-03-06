@@ -18,12 +18,12 @@ def decode_dct(stego_image, output_file):
                 block = img_array[row:row+8, col:col+8, channel]
 
                 if block.shape != (8, 8):
-                    continue
+                    continue   
 
                 dct_block = dct2(block)
                 
-                r, c = 0,1
-                Q = 150
+                r, c = 1,1
+                Q = 200
             
                 coeff = dct_block[r, c]
                 

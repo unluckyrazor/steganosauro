@@ -6,7 +6,7 @@ import os
 
 
 
-def test_resilience(encoded_png, output_jpeg, quality=75):
+def save_as_jpg(encoded_png, output_jpeg, quality=75):
     img = Image.open(encoded_png).convert('RGB')
     img.save(output_jpeg, format='JPEG', quality=quality)
     
@@ -32,7 +32,7 @@ def encode_dct(input_image, output_image, secret_file):
     
     available_bits = (h // 8) * (w // 8) * 3        
     if len(binary) > available_bits:
-        print("ERROR: file too large to embed in this image!")
+        print("il file e' troppo grosso per essere encodato")
         return
     
     
@@ -52,8 +52,8 @@ def encode_dct(input_image, output_image, secret_file):
 
                 dct_block = dct2(block) #faccio dct 
 
-                r, c = 0, 1
-                Q = 150  # fattore di quantizzazione
+                r, c = 1, 1
+                Q = 200  # fattore di quantizzazione
                 bit = int(binary[bit_index])
 
                 coeff = dct_block[r, c]
@@ -87,11 +87,7 @@ def encode_dct(input_image, output_image, secret_file):
     
     
     
- 
-# fare GUI 
-#tutto tradeoff tra qualita / capacita / resilienza/ percepibilita/ accuratezza  '
-# maye fix for values near to zero 
 
 
 encode_dct("sample.png", "encoded.png", "prova.txt")
-test_resilience("encoded.png", "encoded.jpg", quality=100)   
+save_as_jpg("encoded.png", "encoded.jpg", quality=100)   
