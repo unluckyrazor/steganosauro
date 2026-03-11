@@ -1,33 +1,34 @@
 import customtkinter as ctk
 from tkinter import filedialog
+from PIL import Image, ImageTk
 
 from encode_jpg import encode_dct
 from decode_jpg import decode_dct
 
-# -- Palette --
 SLATE  = "#6b7280"
 ROSE   = "#e8918a"
 CREAM  = "#f5e6c8"
 FONT_B = ("Comic Sans MS", 12, "bold")
 FONT_R = ("Comic Sans MS", 11)
 
-ctk.set_appearance_mode("light")
-ctk.set_default_color_theme("blue")
 
-# -- Main window --
+# main
 window = ctk.CTk()
 window.title("Steganosauro")
 window.geometry("520x620")
 window.configure(fg_color=SLATE)
+icon = Image.open("stegos.icns")
+icon = ImageTk.PhotoImage(icon)
+window.iconphoto(True, icon)
 
-# -- Header --
+# header
 header = ctk.CTkFrame(window, fg_color=SLATE)
 header.pack(pady=30)
 ctk.CTkLabel(header, text="STEGANOSAURO", fg_color=SLATE, text_color=ROSE,
              font=("Comic Sans MS", 18, "bold")).pack()
 ctk.CTkFrame(header, fg_color=ROSE, height=4, width=200).pack(pady=10)
 
-# -- Tab frames --
+# tab
 frame_encode = ctk.CTkFrame(window, fg_color=CREAM)
 frame_decode  = ctk.CTkFrame(window, fg_color=CREAM)
 
@@ -43,33 +44,33 @@ def show_decode():
     btn_dec.configure(fg_color=ROSE, text_color=CREAM)
     btn_enc.configure(fg_color=SLATE, text_color=CREAM)
 
-# -- Navigation --
+# nav
 nav = ctk.CTkFrame(window, fg_color=SLATE)
 nav.pack(pady=10)
 btn_enc = ctk.CTkButton(nav, text="ENCODE", command=show_encode,
-                        font=("Comic Sans MS", 12, "bold"),
+                        font=FONT_B,
                         fg_color=SLATE, text_color=CREAM,
                         hover_color=ROSE, corner_radius=6, width=110)
 btn_enc.pack(side="left", padx=5)
 btn_dec = ctk.CTkButton(nav, text="DECODE", command=show_decode,
-                        font=("Comic Sans MS", 12, "bold"),
+                        font=FONT_B,
                         fg_color=SLATE, text_color=CREAM,
                         hover_color=ROSE, corner_radius=6, width=110)
 btn_dec.pack(side="left", padx=5)
 
-# -- Field helper --
+# fields
 def draw_field(parent, label_text, var, browse_cmd):
     container = ctk.CTkFrame(parent, fg_color=CREAM)
     container.pack(pady=12, padx=40, fill="x")
 
     ctk.CTkLabel(container, text=label_text, fg_color=CREAM, text_color=SLATE,
-                 font=("Comic Sans MS", 11)).pack(anchor="w")
+                 font=FONT_R).pack(anchor="w")
 
     entry_frame = ctk.CTkFrame(container, fg_color=SLATE, corner_radius=6)
     entry_frame.pack(fill="x", padx=2,pady=2)
 
     entry = ctk.CTkEntry(entry_frame, textvariable=var, fg_color=CREAM,
-                         text_color=SLATE, font=("Comic Sans MS", 11),
+                         text_color=SLATE, font=FONT_R,
                          border_width=0, corner_radius=6)
     entry.pack(side="left", padx=2, pady=2, fill="x", expand=True)
 
@@ -77,9 +78,7 @@ def draw_field(parent, label_text, var, browse_cmd):
                   fg_color=CREAM, text_color=ROSE, hover_color=CREAM,
                   width=30, corner_radius=0, font=("Arial", 14)).pack(side="right", padx=2, pady=2)
 
-# ════════════════════════════════
 #  ENCODE
-# ════════════════════════════════
 path_c = ctk.StringVar()
 path_s = ctk.StringVar()
 path_o = ctk.StringVar()
@@ -124,19 +123,17 @@ draw_field(frame_encode, "Secret File", path_s, browse_secret)
 draw_field(frame_encode, "Output Path", path_o, browse_output)
 
 encode_status = ctk.CTkLabel(frame_encode, text="", fg_color=CREAM,
-                              text_color=ROSE, font=("Comic Sans MS", 12, "bold"))
+                              text_color=ROSE, font=FONT_B)
 encode_status.pack()
 
 encode_btn = ctk.CTkButton(frame_encode, text="START ENCODING", command=run_encode,
                            fg_color=ROSE, text_color=CREAM,
-                           font=("Comic Sans MS", 12, "bold"),
+                           font=FONT_B,
                            hover_color=SLATE, corner_radius=8,
                            width=200, height=44)
 encode_btn.pack(pady=10)
 
-# ════════════════════════════════
 #  DECODE
-# ════════════════════════════════
 path_stego = ctk.StringVar()
 path_out   = ctk.StringVar()
 
@@ -172,13 +169,13 @@ draw_field(frame_decode, "Stego Image", path_stego, browse_stego)
 container = ctk.CTkFrame(frame_decode, fg_color=CREAM)
 container.pack(pady=12, padx=40, fill="x")
 ctk.CTkLabel(container, text="Output Name", fg_color=CREAM, text_color=SLATE,
-             font=("Comic Sans MS", 11)).pack(anchor="w")
+             font=FONT_R).pack(anchor="w")
 entry_frame = ctk.CTkFrame(container, fg_color=SLATE, corner_radius=6)
 entry_frame.pack(fill="x", pady=5)
 inner = ctk.CTkFrame(entry_frame, fg_color=CREAM, corner_radius=6)
 inner.pack(fill="x", padx=2, pady=2)
 ctk.CTkEntry(inner, textvariable=path_out, fg_color=CREAM, text_color=SLATE,
-             font=("Comic Sans MS", 11), border_width=0,
+             font=FONT_R, border_width=0,
              corner_radius=0).pack(fill="x", padx=2, pady=2)
 
 ctk.CTkLabel(frame_decode, text="extension is added automatically",
@@ -186,12 +183,12 @@ ctk.CTkLabel(frame_decode, text="extension is added automatically",
              font=("Comic Sans MS", 8)).pack(pady=(0, 20))
 
 decode_status = ctk.CTkLabel(frame_decode, text="", fg_color=CREAM,
-                              text_color=ROSE, font=("Comic Sans MS", 12, "bold"))
+                              text_color=ROSE, font=FONT_B)
 decode_status.pack()
 
 decode_btn = ctk.CTkButton(frame_decode, text="START DECODING", command=run_decode,
                            fg_color=ROSE, text_color=CREAM,
-                           font=("Comic Sans MS", 12, "bold"),
+                           font=FONT_B,
                            hover_color=SLATE, corner_radius=8,
                            width=200, height=44)
 decode_btn.pack(pady=10)
