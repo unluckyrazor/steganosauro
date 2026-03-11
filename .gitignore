@@ -1,3 +1,4 @@
 encoded.jpeg
 /.venv
 /__pycache__
+.DS_Store
